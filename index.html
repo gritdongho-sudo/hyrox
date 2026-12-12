@@ -646,7 +646,7 @@ function renderResult(d) {
       `</table></div>`;
   }
 
-  html += `<div class="res-card"><div class="res-title">AI 피드백 6개 (이 중 2개는 틀린 내용입니다)</div>`;
+  html += `<div class="res-card"><div class="res-title">AI 피드백 6개 - 운동 원리에 맞지 않는 2개를 찾아보세요</div>`;
   if (d.items) {
     html += d.items.map((it, i) => `
       <div class="fb-item" id="fb${i}" data-wrong="${it.wrong ? 1 : 0}">
@@ -682,7 +682,7 @@ document.getElementById("feedback-box").addEventListener("click", e => {
       if (w) el.classList.add("is-wrong");
       if (w && el.classList.contains("guess")) hit++;
     });
-    document.getElementById("reveal-result").textContent = `틀린 피드백 2개 중 ${hit}개를 찾았습니다.`;
+    document.getElementById("reveal-result").textContent = `운동 원리에 맞지 않는 피드백 2개 중 ${hit}개를 찾았습니다. 맞는 피드백 4개는 우리 팀 훈련 계획에 적용해 보세요.`;
   }
 });
 
